@@ -1,0 +1,231 @@
+﻿---
+import { ui } from '../i18n/ui';
+import { projects, skillGroups } from '../data/content';
+interface Props { lang: 'en' | 'es'; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const featured = projects.filter(p => p.featured);
+const others = projects.filter(p => !p.featured);
+---
+  <section class="hero section" id="top">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">{t.hero.ctaPrimary} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#contact">{t.hero.ctaSecondary}</a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="dot"></span>{t.hero.available}</span>
+          <span>📍 {t.hero.location}</span>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <div class="hero-profile">
+          <img class="avatar" src="/images/profile.jpeg" alt="Alesio Vieira" width="88" height="88" loading="eager" />
+          <div>
+            <p class="label">Portfolio / 2026</p>
+            <p class="name">Alesio Vieira</p>
+            <p class="role">Full-Stack Developer · Backend-oriented</p>
+          </div>
+        </div>
+        <ul>
+          <li>{lang === 'en' ? 'Backend-first: APIs, data models, security, business logic.' : 'Backend-first: APIs, modelos de datos, seguridad, lógica de negocio.'}</li>
+          <li>{lang === 'en' ? 'Frontend capable: React/TypeScript interfaces that ship.' : 'Frontend sólido: interfaces en React/TypeScript listas para producción.'}</li>
+          <li>{lang === 'en' ? 'Real-world systems: SaaS, marketplace, geo APIs, gov & desktop.' : 'Sistemas reales: SaaS, marketplace, APIs geo, gobierno y escritorio.'}</li>
+        </ul>
+        <div class="status-pill"><span class="dot"></span>{t.hero.available}</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="container proof-grid">
+      {t.proof.map((p) => (
+        <div class="proof-item reveal">
+          <div class="proof-k">{p.k}</div>
+          <div class="proof-l">{p.l}</div>
+          <div class="proof-n">{p.note}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">{t.work.eyebrow}</p>
+        <h2>{t.work.title}</h2>
+        <p class="lead">{t.work.lead}</p>
+      </div>
+
+      <div class="projects-grid">
+        {featured.map((p, i) => {
+          const c = p[lang];
+          return (
+            <article class={`project-card ${i === 0 ? 'featured' : ''} reveal`}>
+              <div class="project-media">
+                <img src={p.image} alt={p.imageAlt || c.name} loading={i === 0 ? 'eager' : 'lazy'} />
+                <div class="overlay"></div>
+                {i === 0 && <span class="tag-float">{t.work.featured}</span>}
+              </div>
+              <div class="project-body">
+                <h3 class="project-name">{c.name}</h3>
+                <p class="project-tagline">{c.tagline}</p>
+                <p class="project-desc">{c.solution}</p>
+                <div class="tags">
+                  {p.tags.map(tag => <span class="tag">{tag}</span>)}
+                </div>
+                <div class="project-links">
+                  <a class="plink" href={p.repo} target="_blank" rel="noopener noreferrer">{t.work.code} <span aria-hidden="true">↗</span></a>
+                </div>
+                <details class="details">
+                  <summary>{t.work.viewCase}</summary>
+                  <div class="details-grid">
+                    <div class="detail-block">
+                      <h4>{t.work.problem}</h4>
+                      <p>{c.problem}</p>
+                    </div>
+                    <div class="detail-block">
+                      <h4>{t.work.solution}</h4>
+                      <p>{c.solution}</p>
+                    </div>
+                    <div class="detail-block">
+                      <h4>{t.work.decisions}</h4>
+                      <ul>{c.decisions.map(d => <li>{d}</li>)}</ul>
+                    </div>
+                    <div class="detail-block">
+                      <h4>{t.work.evidence}</h4>
+                      <ul>{c.evidence.map(e => <li>{e}</li>)}</ul>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div style="margin-top: 56px;" class="reveal">
+        <p class="eyebrow" style="margin-bottom: 8px;">{t.work.other}</p>
+      </div>
+      <div class="projects-grid" style="margin-top: 20px;">
+        {others.map((p) => {
+          const c = p[lang];
+          return (
+            <article class="project-card reveal">
+              <div class="project-media" style="min-height: 220px;">
+                <img src={p.image} alt={p.imageAlt || c.name} loading="lazy" />
+                <div class="overlay"></div>
+              </div>
+              <div class="project-body">
+                <h3 class="project-name" style="font-size:24px;">{c.name}</h3>
+                <p class="project-tagline">{c.tagline}</p>
+                <p class="project-desc">{c.solution}</p>
+                <div class="tags">{p.tags.map(tag => <span class="tag">{tag}</span>)}</div>
+                <div class="project-links">
+                  <a class="plink" href={p.repo} target="_blank" rel="noopener noreferrer">{t.work.code} <span aria-hidden="true">↗</span></a>
+                </div>
+                <details class="details">
+                  <summary>{t.work.viewCase}</summary>
+                  <div class="details-grid">
+                    <div class="detail-block"><h4>{t.work.problem}</h4><p>{c.problem}</p></div>
+                    <div class="detail-block"><h4>{t.work.decisions}</h4><ul>{c.decisions.map(d => <li>{d}</li>)}</ul></div>
+                    <div class="detail-block"><h4>{t.work.evidence}</h4><ul>{c.evidence.map(e => <li>{e}</li>)}</ul></div>
+                  </div>
+                </details>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">{t.skills.eyebrow}</p>
+        <h2>{t.skills.title}</h2>
+        <p class="lead">{t.skills.lead}</p>
+      </div>
+      <div class="skills-grid">
+        {skillGroups.map(g => (
+          <div class="skill-group reveal">
+            <span class="skill-icon">{g.icon}</span>
+            <h3>{g[lang]}</h3>
+            <div class="skill-tags">
+              {g.items.map(item => <span class="stag">{item}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">{t.about.eyebrow}</p>
+        <h2>{t.about.title}</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>{t.about.p1}</p>
+          <p>{t.about.p2}</p>
+          <p>{t.about.p3}</p>
+        </div>
+        <div class="about-panel reveal">
+          <h3>{lang === 'en' ? 'Education & background' : 'Formación y base'}</h3>
+          <div class="edu-item">
+            <div class="edu-title">{lang === 'en' ? 'Backend & Frontend Software Engineering' : 'Ingeniería en Desarrollo Backend-Frontend'}</div>
+            <div class="edu-sub">{lang === 'en' ? 'Engineering degree' : 'Título de ingeniería'}</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title">{lang === 'en' ? 'Higher Technician in Software Development' : 'Técnico Superior en Desarrollo de Software'}</div>
+            <div class="edu-sub">{lang === 'en' ? 'Higher technical degree' : 'Tecnicatura superior'}</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title">{lang === 'en' ? 'Electromechanical Equipment Repair & Installation Technician' : 'Técnico en Reparación e Instalación de Equipos Electromecánicos'}</div>
+            <div class="edu-sub">{lang === 'en' ? 'Hardware + software perspective' : 'Perspectiva hardware + software'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">{t.contact.eyebrow}</p>
+        <h2>{t.contact.title}</h2>
+        <p class="lead">{t.contact.lead}</p>
+      </div>
+      <div class="contact-box reveal">
+        <div>
+          <p style="font-size:18px; color:#d6e4fb; line-height:1.9; margin:0 0 24px;">
+            {lang === 'en'
+              ? "Whether you need a backend engineer, a full-stack developer, or someone who can take a product from model to deploy — I'd like to hear about it."
+              : "Si necesitás un ingeniero backend, un desarrollador full-stack, o alguien que pueda llevar un producto del modelo al deploy — me interesa escucharte."}
+          </p>
+          <a class="btn btn-primary" href="mailto:alesioandresv@gmail.com">{t.contact.email} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:alesioandresv@gmail.com">
+            <div>Email <br/><span>alesioandresv@gmail.com</span></div>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/alesio-andres-vieira-nogueira-476489429" target="_blank" rel="noopener noreferrer">
+            <div>LinkedIn <br/><span>/in/alesio-andres-vieira-nogueira-476489429</span></div>
+            <span class="arrow">↗</span>
+          </a>
+          <a class="contact-link" href="https://github.com/alesioandresv-ops" target="_blank" rel="noopener noreferrer">
+            <div>GitHub <br/><span>github.com/alesioandresv-ops</span></div>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>

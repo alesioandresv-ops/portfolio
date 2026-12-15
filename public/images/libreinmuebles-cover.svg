@@ -1,0 +1,36 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1020"/><stop offset="100%" stop-color="#141b35"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c8cff"/><stop offset="100%" stop-color="#4ef2d6"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g stroke="#7c8cff" stroke-opacity="0.12" stroke-width="1">
+    <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M200 0V750M400 0V750M600 0V750M800 0V750M1000 0V750"/>
+  </g>
+  <g filter="url(#glow)">
+    <rect x="140" y="160" width="420" height="280" rx="18" fill="#141c33" stroke="#7c8cff" stroke-opacity="0.6"/>
+    <rect x="610" y="160" width="200" height="130" rx="14" fill="#141c33" stroke="#4ef2d6" stroke-opacity="0.5"/>
+    <rect x="840" y="160" width="220" height="130" rx="14" fill="#141c33" stroke="#7c8cff" stroke-opacity="0.4"/>
+    <rect x="610" y="320" width="450" height="120" rx="14" fill="#141c33" stroke="#7c8cff" stroke-opacity="0.35"/>
+  </g>
+  <rect x="170" y="190" width="360" height="150" rx="10" fill="#1b2542"/>
+  <circle cx="250" cy="255" r="28" fill="#7c8cff" fill-opacity="0.25" stroke="#7c8cff"/>
+  <path d="M238 255l8 8 16-18" fill="none" stroke="#4ef2d6" stroke-width="2.5"/>
+  <rect x="300" y="235" width="180" height="10" rx="5" fill="#7c8cff" fill-opacity="0.5"/>
+  <rect x="300" y="260" width="120" height="8" rx="4" fill="#9aa7c2" fill-opacity="0.4"/>
+  <rect x="170" y="360" width="120" height="36" rx="18" fill="url(#acc)" fill-opacity="0.9"/>
+  <text x="205" y="383" font-family="Arial, sans-serif" font-size="14" fill="#0b1020" font-weight="700">DIRECT</text>
+  <rect x="310" y="360" width="90" height="36" rx="18" fill="none" stroke="#7c8cff"/>
+  <text x="332" y="383" font-family="Arial, sans-serif" font-size="14" fill="#9aa7c2">P2P</text>
+  <text x="640" y="210" font-family="Arial, sans-serif" font-size="13" fill="#9aa7c2">LISTINGS</text>
+  <text x="640" y="255" font-family="Arial, sans-serif" font-size="40" fill="#e8eefc" font-weight="700">3</text>
+  <text x="700" y="252" font-family="Arial, sans-serif" font-size="14" fill="#4ef2d6">active max</text>
+  <text x="870" y="210" font-family="Arial, sans-serif" font-size="13" fill="#9aa7c2">STATUS</text>
+  <text x="870" y="255" font-family="Arial, sans-serif" font-size="26" fill="#4ef2d6" font-weight="700">PUBLISHED</text>
+  <text x="640" y="365" font-family="Arial, sans-serif" font-size="13" fill="#9aa7c2">STACK</text>
+  <text x="640" y="400" font-family="Arial, sans-serif" font-size="20" fill="#e8eefc">FastAPI · React 19 · Supabase · Vercel</text>
+  <text x="140" y="560" font-family="Georgia, serif" font-size="64" fill="#e8eefc">LibreInmuebles</text>
+  <text x="140" y="610" font-family="Arial, sans-serif" font-size="24" fill="#9aa7c2">P2P real-estate marketplace — direct owner, no middlemen</text>
+  <rect x="140" y="640" width="180" height="4" rx="2" fill="url(#acc)"/>
+</svg>

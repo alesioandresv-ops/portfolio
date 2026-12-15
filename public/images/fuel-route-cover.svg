@@ -1,0 +1,36 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1020"/><stop offset="100%" stop-color="#1a1608"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f2c94e"/><stop offset="100%" stop-color="#4ef2d6"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <g stroke="#f2c94e" stroke-opacity="0.10" stroke-width="1">
+    <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M200 0V750M400 0V750M600 0V750M800 0V750M1000 0V750"/>
+  </g>
+  <g filter="url(#glow)" fill="none" stroke-width="2.5">
+    <path d="M160 420 C260 420, 280 260, 420 260 S 620 380, 760 300 S 940 200, 1040 240" stroke="url(#acc)"/>
+    <circle cx="160" cy="420" r="10" fill="#4ef2d6" stroke="#4ef2d6"/>
+    <circle cx="420" cy="260" r="8" fill="#f2c94e" stroke="#f2c94e"/>
+    <circle cx="760" cy="300" r="8" fill="#f2c94e" stroke="#f2c94e"/>
+    <circle cx="1040" cy="240" r="10" fill="#4ef2d6" stroke="#4ef2d6"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#9aa7c2" font-size="13">
+    <text x="140" y="452">ORIGIN (US)</text><text x="1010" y="272">DEST</text>
+    <text x="395" y="240" fill="#f2c94e">FUEL STOP</text><text x="735" y="280" fill="#f2c94e">FUEL STOP</text>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <rect x="140" y="500" width="220" height="90" rx="14" fill="#1a1f18" stroke="#f2c94e" stroke-opacity="0.5"/>
+    <text x="165" y="535" font-size="12" fill="#9aa7c2">RANGE / MPG</text>
+    <text x="165" y="568" font-size="28" fill="#e8eefc" font-weight="700">500mi / 10</text>
+    <rect x="390" y="500" width="220" height="90" rx="14" fill="#1a1f18" stroke="#4ef2d6" stroke-opacity="0.5"/>
+    <text x="415" y="535" font-size="12" fill="#9aa7c2">OPTIMIZER</text>
+    <text x="415" y="568" font-size="24" fill="#4ef2d6" font-weight="700">Cost-aware DP</text>
+    <rect x="640" y="500" width="220" height="90" rx="14" fill="#1a1f18" stroke="#f2c94e" stroke-opacity="0.4"/>
+    <text x="665" y="535" font-size="12" fill="#9aa7c2">QUALITY</text>
+    <text x="665" y="568" font-size="24" fill="#e8eefc" font-weight="700">108 tests</text>
+  </g>
+  <text x="140" y="150" font-family="Georgia, serif" font-size="64" fill="#e8eefc">Fuel Route Optimizer API</text>
+  <text x="140" y="195" font-family="Arial, sans-serif" font-size="24" fill="#9aa7c2">Cost-aware route &amp; refueling planner — Django · DRF · Geo APIs</text>
+  <rect x="140" y="215" width="180" height="4" rx="2" fill="url(#acc)"/>
+</svg>

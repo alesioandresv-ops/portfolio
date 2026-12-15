@@ -1,0 +1,79 @@
+﻿---
+import '../styles/global.css';
+import { ui } from '../i18n/ui';
+interface Props { lang?: 'en' | 'es'; }
+const { lang = 'en' } = Astro.props;
+const t = ui[lang];
+const alt = lang === 'en' ? '/es/' : '/';
+const altLabel = lang === 'en' ? 'ES' : 'EN';
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alesio Vieira — Full-Stack Developer (Backend-oriented). I build real-world web products end-to-end: data model, APIs, frontend, and deployment." />
+  <meta property="og:title" content="Alesio Vieira — Full-Stack Developer" />
+  <meta property="og:description" content="Backend-oriented full-stack developer building real-world products: APIs, data, frontend, deployment." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Alesio Vieira | Full-Stack Developer</title>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href={lang === 'en' ? '/' : '/es/'}>
+        <span class="brand-mark">AV</span>
+        <span>Alesio Vieira</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#work">{t.nav.work}</a></li>
+        <li><a href="#skills">{t.nav.skills}</a></li>
+        <li><a href="#about">{t.nav.about}</a></li>
+        <li><a href="#contact">{t.nav.contact}</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle" aria-label="Language">
+          <a class={`lang-btn ${lang === 'en' ? 'active' : ''}`} href="/">EN</a>
+          <a class={`lang-btn ${lang === 'es' ? 'active' : ''}`} href="/es/">ES</a>
+        </div>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© {new Date().getFullYear()} Alesio Vieira. {t.footer.made}</span>
+      <span>{t.footer.stack}</span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const links = document.getElementById('navLinks');
+    btn?.addEventListener('click', () => {
+      const open = links?.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(!!open));
+    });
+    links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }));
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
