@@ -30,7 +30,7 @@ export const projects: Project[] = [
         'Availability modeled as a pure domain function; async jobs/outbox live in PostgreSQL (no external broker).',
         '21 ADRs documenting tradeoffs; migration-guarded schema and reproducible test environment.'
       ],
-      evidence: ['465 tests and 93% coverage (reported project metric); repo also includes a large Postgres-backed suite (integration/tenancy/concurrency).', '21 Architecture Decision Records.', 'CI: lint + typecheck (critical paths) + pytest.', 'Free-tier deploy profile: Cloudflare + Render + Neon.']
+      evidence: ['2,179 collected tests (project suite), including Postgres-backed integration/tenancy/concurrency coverage.', '21 Architecture Decision Records.', 'CI: lint + typecheck (critical paths) + pytest.', 'Free-tier deploy profile: Cloudflare + Render + Neon.']
     },
     es: {
       name: 'Tempus',
@@ -43,7 +43,7 @@ export const projects: Project[] = [
         'Disponibilidad como función pura de dominio; jobs/outbox asíncronos en PostgreSQL (sin broker externo).',
         '21 ADRs documentando tradeoffs; esquema protegido por migraciones y entorno de tests reproducible.'
       ],
-      evidence: ['465 tests y 93% de cobertura (métrica reportada del proyecto); el repo también incluye una suite amplia sobre Postgres (integración/tenancy/concurrencia).', '21 registros de decisiones de arquitectura (ADRs).', 'CI: lint + typecheck (rutas críticas) + pytest.', 'Perfil de despliegue free-tier: Cloudflare + Render + Neon.']
+      evidence: ['2.179 tests recolectados (suite del proyecto), incluyendo integración/tenancy/concurrencia sobre Postgres.', '21 registros de decisiones de arquitectura (ADRs).', 'CI: lint + typecheck (rutas críticas) + pytest.', 'Perfil de despliegue free-tier: Cloudflare + Render + Neon.']
     }
   },
   {

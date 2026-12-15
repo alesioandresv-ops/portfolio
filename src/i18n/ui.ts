@@ -13,7 +13,7 @@ export const ui = {
       available: 'Open to employment & freelance',
     },
     proof: [
-      { k: '1944', l: 'tests in Tempus (evidence in repo)', note: 'test suite / CI-backed quality' },
+      { k: '2,179', l: 'collected tests in Tempus', note: 'test suite / CI-backed quality' },
       { k: '5', l: 'end-to-end products built', note: 'from idea to working system' },
       { k: '21', l: 'architecture decisions (ADRs)', note: 'documented tradeoffs' },
       { k: '3', l: 'deployment stacks shipped', note: 'Render · Vercel · Supabase · Cloudflare' },
@@ -68,7 +68,7 @@ export const ui = {
       available: 'Disponible para empleo y freelance',
     },
     proof: [
-      { k: '1944', l: 'tests en Tempus (evidencia en repo)', note: 'suite de tests / calidad con CI' },
+      { k: '2.179', l: 'tests recolectados en Tempus', note: 'suite de tests / calidad con CI' },
       { k: '5', l: 'productos construidos end-to-end', note: 'de la idea al sistema funcionando' },
       { k: '21', l: 'decisiones de arquitectura (ADRs)', note: 'tradeoffs documentados' },
       { k: '3', l: 'stacks de despliegue', note: 'Render · Vercel · Supabase · Cloudflare' },
