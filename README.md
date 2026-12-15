@@ -1,17 +1,21 @@
-﻿# Alesio Vieira — Portfolio
+# Alesio Vieira — Portfolio
 
-Personal portfolio site (Astro + Tailwind), bilingual (EN/ES).
+Personal developer portfolio built with Astro and Tailwind CSS. The site is available in English and Spanish.
 
-## Run
+**Live site:** [portfolio.tempusapp.workers.dev](https://portfolio.tempusapp.workers.dev/)
+
+## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
+## Build and preview
+
 ```bash
 npm run build
 npm run preview
 ```
 
-Deploy the `dist/` output to Vercel, Netlify, or Cloudflare Pages.
+The production build is generated in `dist/`. The project can be deployed to Cloudflare Pages, Vercel, or Netlify.
